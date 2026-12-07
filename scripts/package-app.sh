@@ -17,8 +17,14 @@ BUNDLE_IDENTIFIER="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "${I
 
 cd "${REPO_ROOT}"
 
-BIN_DIR="$(swift build -c "${CONFIGURATION}" --show-bin-path)"
-swift build -c "${CONFIGURATION}"
+build_args=(-c "${CONFIGURATION}")
+# SwiftPM 6.4's default build system fails to initialize with Command Line Tools alone.
+if [[ "$(xcode-select -p)" == "/Library/Developer/CommandLineTools" ]]; then
+    build_args+=(--build-system native)
+fi
+
+BIN_DIR="$(swift build "${build_args[@]}" --show-bin-path)"
+swift build "${build_args[@]}"
 
 install -d "${MACOS_DIR}" "${RESOURCES_DIR}"
 install -m 755 "${BIN_DIR}/${PRODUCT_NAME}" "${MACOS_DIR}/${PRODUCT_NAME}"

@@ -76,6 +76,9 @@ Tap `Control` twice to open the Spaces panel from anywhere, then tap `Control` o
 swift build
 ```
 
+With Swift 6.4 and only the Command Line Tools selected, use `swift build --build-system native`
+if SwiftPM fails with `Unknown error parsing property list`. The packaging script selects this build system automatically when Command Line Tools are selected.
+
 ## Package
 
 ```sh
